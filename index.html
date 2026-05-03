@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKD TOPUP - Gaming Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            background: radial-gradient(circle at top, #1e1b4b, #0f172a, #020617);
+            color: white; 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; 
+            min-height: 100vh;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .gold-text { 
+            color: #fbbf24; 
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4); 
+        }
+
+        .primary-btn { 
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6); 
+            transition: 0.4s ease; 
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .primary-btn:hover { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+        }
+
+        .glass { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 20px;
+        }
+
+        .page { display: none; min-height: 100vh; padding: 20px; animation: fadeIn 0.5s ease; }
+        .active { display: flex; flex-direction: column; align-items: center; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+            width: 100%; 
+            max-width: 500px;
+        }
+
+        .menu-card { 
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .menu-card:hover { 
+            transform: scale(1.05); 
+            border-bottom: 3px solid #fbbf24;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .battle-card { 
+            width: 100%; 
+            max-width: 500px; 
+            background: rgba(30, 41, 59, 0.7); 
+            border-radius: 20px; 
+            overflow: hidden;
+            margin-bottom: 20px; 
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .live-notif { 
+            background: linear-gradient(90deg, #ef4444, #f59e0b); 
+            padding: 6px; 
+            width: 100%; 
+            font-size: 13px; 
+            font-weight: 600; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+        
+        .input-style {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 16px;
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+            color: white;
+            transition: 0.3s;
+        }
+        .input-style:focus { border-color: #fbbf24; background: rgba(255, 255, 255, 0.15); }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LANDING PAGE -->
+    <div id="landing-page" class="page active justify-center">
+        <div class="relative mb-8">
+            <div class="absolute inset-0 bg-yellow-400 rounded-full blur-2xl opacity-20 animate-pulse"></div>
+            <img src="https://i.ibb.co/xSRGM628/images-23.jpg" alt="Logo" class="w-40 h-40 rounded-full border-4 border-yellow-400 shadow-2xl relative z-10">
+        </div>
+        <h1 class="gold-text text-4xl font-orbitron font-bold text-center mb-2">OKD TOPUP</h1>
+        <p class="text-gray-300 text-center mb-10 px-6 font-light">Your Premium Gaming Partner.<br>Quick - Secure - Reliable</p>
+        
+        <button onclick="showPage('login-page')" class="primary-btn w-72 py-4 rounded-2xl font-bold text-lg mb-4">LOGIN</button>
+        <button onclick="showPage('choose-game-page')" class="bg-white/10 border border-white/20 backdrop-blur w-72 py-4 rounded-2xl font-bold text-lg">CREATE ACCOUNT</button>
+    </div>
+
+    <!-- 2. CHOOSE GAME PAGE -->
+    <div id="choose-game-page" class="page justify-center">
+        <h2 class="gold-text text-3xl font-orbitron font-bold mb-8">Select Game</h2>
+        <div onclick="showPage('signup-page')" class="glass p-8 cursor-pointer group hover:bg-white/10 transition-all">
+            <div class="w-32 h-32 bg-red-600 rounded-3xl flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform">
+                <img src="https://img.icons8.com/color/96/free-fire.png" alt="FF" class="w-20">
+            </div>
+            <p class="text-center font-bold text-xl">Free Fire</p>
+        </div>
+    </div>
+
+    <!-- 3. SIGNUP PAGE -->
+    <div id="signup-page" class="page">
+        <div class="flex flex-col items-center w-full max-w-md">
+            <img src="https://i.ibb.co/xSRGM628/images-23.jpg" alt="Logo" class="w-20 h-20 rounded-full mb-4 shadow-lg border-2 border-yellow-500">
+            <h2 class="gold-text text-2xl font-orbitron font-bold text-center mb-1">OKD TOPUP</h2>
+            <p class="text-red-400 font-bold mb-8 uppercase tracking-widest text-xs">Join the Elite Club</p>
+            
+            <div class="w-full space-y-4">
+                <input type="text" id="reg-name" placeholder="Full Name" class="input-style">
+                <input type="email" id="reg-email" placeholder="E-mail Address" class="input-style">
+                <input type="number" id="reg-phone" placeholder="Phone Number" class="input-style">
+                <input type="password" id="reg-pass" placeholder="Password" class="input-style">
+                <input type="text" id="reg-gid" placeholder="Gaming ID (UID)" class="input-style">
+                <input type="text" id="reg-nick" placeholder="In-Game Nickname" class="input-style">
+                <button onclick="handleSignup()" class="w-full py-4 primary-btn rounded-xl font-bold text-lg mt-4">CREATE ACCOUNT</button>
+                <p class="text-center text-gray-400 text-sm mt-4" onclick="showPage('login-page')">Already have an account? <span class="text-yellow-500 cursor-pointer">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. LOGIN PAGE -->
+    <div id="login-page" class="page justify-center">
+        <img src="https://i.ibb.co/xSRGM628/images-23.jpg" alt="Logo" class="w-28 h-28 rounded-full mb-6 border-4 border-yellow-500 shadow-2xl">
+        <h2 class="gold-text text-3xl font-orbitron font-bold mb-2">OKD TOPUP</h2>
+        <p class="text-gray-400 mb-8">Access your dashboard</p>
+        
+        <div class="w-full max-w-md space-y-4 px-4">
+            <input type="email" id="login-email" placeholder="Email Address" class="input-style">
+            <input type="password" id="login-pass" placeholder="Password" class="input-style">
+            <button onclick="enterHome()" class="w-full py-4 primary-btn rounded-xl font-bold text-lg shadow-lg">SIGN IN</button>
+            <button class="w-full text-sm text-gray-500 hover:text-white transition">Forgot Password?</button>
+        </div>
+    </div>
+
+    <!-- 5. HOME PAGE -->
+    <div id="home-page" class="page p-0">
+        <div class="live-notif">
+            <marquee id="marquee-notif">🔥 Welcome to OKD TOPUP! Connecting to live server...</marquee>
+        </div>
+
+        <div class="w-full bg-slate-900/80 backdrop-blur-md p-4 flex justify-between items-center sticky top-0 z-50 border-b border-white/10">
+            <div class="flex gap-4 text-[10px] font-bold uppercase tracking-tighter text-gray-300">
+                <span onclick="showUserDetails()" class="hover:text-yellow-500 cursor-pointer transition">Profile</span>
+                <span onclick="showWithdrawal()" class="hover:text-yellow-500 cursor-pointer transition">Cashout</span>
+                <span onclick="showNotifications()" class="hover:text-yellow-500 cursor-pointer transition">Inbox</span>
+            </div>
+            <div onclick="showLoadPoint()" class="bg-gradient-to-r from-yellow-500 to-orange-500 p-1.5 px-4 rounded-full text-black text-xs font-bold cursor-pointer flex items-center gap-2 shadow-lg">
+                <span id="display-points">0</span> PTS <i class="fa fa-plus-circle"></i>
+            </div>
+        </div>
+
+        <div class="w-full px-4 mt-6">
+            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 relative">
+                <img src="https://i.ibb.co/KxW798CV/images-26.jpg" alt="Banner" class="w-full h-full object-cover">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black p-4">
+                    <p class="font-orbitron font-bold text-yellow-500">OKD SPECIAL OFFERS</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-grid p-6">
+            <div onclick="openBattlePage('Mini Game')" class="menu-card">
+                <img src="https://i.ibb.co/btScVwW/images-31.jpg" class="w-full h-24 object-cover rounded-xl mb-3 shadow-md">
+                <span class="font-bold text-sm block">Mini Games</span>
+            </div>
+            <a href="tel:9746999329" class="menu-card border-l-4 border-green-500">
+                <img src="https://i.ibb.co/HDC4QsX0/images-32.jpg" class="w-full h-24 object-cover rounded-xl mb-3">
+                <span class="text-xs font-bold block text-green-400">Live Support</span>
+            </a>
+            <div onclick="openBattlePage('Daily Battle')" class="menu-card">
+                <img src="https://i.ibb.co/ZR4k5JP1/images-29.jpg" class="w-full h-24 object-cover rounded-xl mb-3 shadow-md">
+                <span class="font-bold text-sm block">Daily Battle</span>
+            </div>
+            <div onclick="openBattlePage('Pro Series')" class="menu-card">
+                <img src="https://i.ibb.co/9398Mm2C/images-25.jpg" class="w-full h-24 object-cover rounded-xl mb-3 shadow-md">
+                <span class="font-bold text-sm block">Pro Series</span>
+            </div>
+            <div onclick="openBattlePage('Titan Challenge')" class="menu-card">
+                <img src="https://i.ibb.co/qLmkybrp/images-30.jpg" class="w-full h-24 object-cover rounded-xl mb-3 shadow-md">
+                <span class="font-bold text-sm block">Titan Match</span>
+            </div>
+            <div onclick="showDiamondRates()" class="menu-card bg-blue-600/20 border-2 border-blue-500/30">
+                <img src="https://i.ibb.co/wZFx6FC2/images-28.jpg" class="w-full h-24 object-cover rounded-xl mb-3 shadow-md">
+                <span class="font-bold text-sm block text-blue-400">Buy Diamonds</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. BATTLE PANEL PAGE -->
+    <div id="battle-page" class="page">
+        <div class="w-full flex items-center mb-8 px-2">
+            <button onclick="showPage('home-page')" class="w-10 h-10 glass flex items-center justify-center mr-4"><i class="fa fa-arrow-left"></i></button>
+            <h2 id="battle-title" class="gold-text text-2xl font-orbitron font-bold">Battles</h2>
+        </div>
+        <div id="tournament-container" class="w-full flex flex-col items-center gap-6 px-2">
+            <!-- Items load dynamically -->
+        </div>
+    </div>
+
+    <!-- 7. DETAILS PAGE -->
+    <div id="details-page" class="page">
+        <div class="w-full flex items-center mb-8 px-2">
+            <button onclick="showPage('home-page')" class="w-10 h-10 glass flex items-center justify-center mr-4"><i class="fa fa-arrow-left"></i></button>
+            <h2 class="gold-text text-2xl font-orbitron font-bold">My Account</h2>
+        </div>
+        <div class="glass w-full max-w-md p-8 space-y-6">
+            <div class="border-b border-white/10 pb-4 flex justify-between items-end">
+                <div><p class="text-gray-400 text-xs uppercase">Full Name</p><p id="det-name" class="font-bold text-lg">-</p></div>
+                <i class="fa fa-user text-blue-500"></i>
+            </div>
+            <div class="border-b border-white/10 pb-4 flex justify-between items-end">
+                <div><p class="text-gray-400 text-xs uppercase">Gaming ID</p><p id="det-gid" class="font-bold text-xl text-yellow-500">-</p></div>
+                <i class="fa fa-gamepad text-yellow-500"></i>
+            </div>
+            <div class="border-b border-white/10 pb-4 flex justify-between items-end">
+                <div><p class="text-gray-400 text-xs uppercase">Nickname</p><p id="det-nick" class="font-bold">-</p></div>
+                <i class="fa fa-tag text-purple-500"></i>
+            </div>
+            <div class="pb-2">
+                <p class="text-gray-400 text-xs uppercase">Email Address</p>
+                <p id="det-email" class="font-bold text-blue-400">-</p>
+            </div>
+        </div>
+        <button onclick="window.location.reload()" class="mt-8 text-red-500 font-bold">LOGOUT ACCOUNT</button>
+    </div>
+
+    <!-- MODAL: WITHDRAWAL (Added Functional) -->
+    <div id="withdraw-modal" class="fixed inset-0 bg-black/95 hidden z-[100] flex items-center justify-center p-6">
+        <div class="glass p-8 rounded-3xl w-full max-w-sm">
+            <h2 class="text-2xl font-orbitron font-bold mb-6 text-yellow-500 text-center">Withdrawal</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs text-gray-400 mb-1 block">Choose Wallet</label>
+                    <select id="withdraw-method" class="input-style bg-slate-800">
+                        <option value="eSewa">eSewa</option>
+                        <option value="Khalti">Khalti</option>
+                    </select>
+                </div>
+                <input type="text" id="withdraw-id" placeholder="Enter Wallet ID" class="input-style">
+                <input type="number" id="withdraw-amount" placeholder="Amount in Points" class="input-style">
+                <p class="text-[10px] text-gray-400">* Minimum withdrawal: 100 Points</p>
+                <button onclick="handleWithdrawRequest()" class="w-full py-4 primary-btn rounded-xl font-bold">SEND REQUEST</button>
+            </div>
+            <button onclick="closeModal('withdraw-modal')" class="mt-6 text-gray-500 font-bold block w-full text-center">Cancel</button>
+        </div>
+    </div>
+
+    <!-- MODAL: NOTIFICATIONS (Added Inbox List) -->
+    <div id="notif-modal" class="fixed inset-0 bg-black/95 hidden z-[100] p-6 overflow-y-auto">
+        <div class="max-w-md mx-auto">
+            <h2 class="text-2xl font-orbitron font-bold mb-8 text-yellow-500 text-center">Inbox Messages</h2>
+            <div id="notification-list" class="space-y-4">
+                <p class="text-center text-gray-500">No new messages.</p>
+            </div>
+            <button onclick="closeModal('notif-modal')" class="mt-10 w-full py-3 glass rounded-xl font-bold text-gray-300">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- MODAL: DIAMOND RATES -->
+    <div id="diamond-modal" class="fixed inset-0 bg-black/95 hidden z-[100] p-6 overflow-y-auto">
+        <div class="max-w-md mx-auto">
+            <h2 class="text-yellow-400 text-2xl font-orbitron font-bold mb-6 text-center">Diamond Packages</h2>
+            <div class="grid grid-cols-1 gap-3">
+                <div onclick="selectTopup('25 Diamond', 30)" class="glass p-4 flex justify-between hover:border-yellow-500 transition cursor-pointer"><span>25 Diamonds</span> <span class="font-bold text-yellow-500">Rs.30</span></div>
+                <div onclick="selectTopup('50 Diamond', 60)" class="glass p-4 flex justify-between hover:border-yellow-500 transition cursor-pointer"><span>50 Diamonds</span> <span class="font-bold text-yellow-500">Rs.60</span></div>
+                <div onclick="selectTopup('115 Diamond', 110)" class="glass p-4 flex justify-between hover:border-yellow-500 transition cursor-pointer"><span>115 Diamonds</span> <span class="font-bold text-yellow-500">Rs.110</span></div>
+                <div onclick="selectTopup('240 Diamond', 200)" class="glass p-4 flex justify-between hover:border-yellow-500 transition cursor-pointer"><span>240 Diamonds</span> <span class="font-bold text-yellow-500">Rs.200</span></div>
+                <div onclick="selectTopup('Weekly Lite', 90)" class="glass p-4 bg-purple-900/20 flex justify-between border-purple-500/50 cursor-pointer"><span>Weekly Lite</span> <span class="font-bold text-yellow-500">Rs.90</span></div>
+                <div onclick="selectTopup('Weekly', 230)" class="glass p-4 bg-purple-900/20 flex justify-between border-purple-500/50 cursor-pointer"><span>Weekly Member</span> <span class="font-bold text-yellow-500">Rs.230</span></div>
+            </div>
+            
+            <div id="topup-form" class="mt-8 hidden p-6 bg-slate-900 rounded-2xl border-t-4 border-yellow-500">
+                <h3 id="selected-item" class="text-lg mb-4 text-yellow-500 font-bold"></h3>
+                <input type="text" id="uid" placeholder="Player UID" class="input-style mb-3">
+                <input type="text" id="nickname" placeholder="Character Name" class="input-style mb-4">
+                <button onclick="sendToAdmin()" class="w-full py-4 primary-btn rounded-xl font-bold">PLACE ORDER</button>
+            </div>
+            <button onclick="closeModal('diamond-modal')" class="mt-8 w-full text-gray-400 font-bold py-2">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- MODAL: LOAD POINT -->
+    <div id="point-modal" class="fixed inset-0 bg-black/90 hidden z-[100] flex items-center justify-center p-6">
+        <div class="glass p-8 rounded-3xl w-full max-w-sm text-center">
+            <div id="payment-methods">
+                <h2 class="text-2xl font-orbitron font-bold mb-8 text-yellow-500">Load Wallet</h2>
+                <button onclick="showEsewaDetails()" class="w-full p-4 bg-[#60bb46] text-white rounded-2xl font-bold flex items-center justify-center gap-3">
+                    <img src="https://img.icons8.com/color/48/000000/wallet.png" class="w-6"> Pay via eSewa
+                </button>
+            </div>
+            <div id="esewa-detail-section" class="hidden">
+                <h2 class="text-xl font-bold mb-4 text-green-400">Scan to Pay</h2>
+                <img src="https://i.ibb.co/V0CyR552/IMG-20260424-172632.jpg" class="w-full rounded-2xl mb-4 border-4 border-white/10">
+                <div class="space-y-3">
+                    <input type="text" id="trans-code" placeholder="Transaction ID" class="input-style">
+                    <input type="text" id="remark-code" placeholder="Your Name/Remark" class="input-style">
+                    <button onclick="sendPointRequest()" class="w-full py-4 bg-green-600 rounded-xl font-bold">SUBMIT PAYMENT</button>
+                </div>
+            </div>
+            <button onclick="closePointModal()" class="mt-6 text-gray-500 font-bold block w-full">Go Back</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, where, updateDoc, increment, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = {
+            apiKey: "AIzaSyDuBOw_u4u1xq8UXSbrP1Rg31vWiNC7WPI",
+            authDomain: "topuppro-c51da.firebaseapp.com",
+            databaseURL: "https://topuppro-c51da-default-rtdb.firebaseio.com",
+            projectId: "topuppro-c51da",
+            storageBucket: "topuppro-c51da.firebasestorage.app",
+            messagingSenderId: "70621066426",
+            appId: "1:70621066426:web:63703bf1f44b642d677e83",
+            measurementId: "G-1FV8RWKC5N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let userLocalData = null;
+
+        window.showPage = (id) => {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                onSnapshot(doc(db, "users", user.uid), (doc) => {
+                    if (doc.exists()) {
+                        userLocalData = doc.data();
+                        document.getElementById('display-points').innerText = userLocalData.points || 0;
+                        window.showPage('home-page');
+                        loadNotifications();
+                    }
+                });
+            } else {
+                window.showPage('landing-page');
+            }
+        });
+
+        // NOTIFICATION LOGIC (Live Marquee & Inbox)
+        function loadNotifications() {
+            const q = query(collection(db, "notifications"), orderBy("time", "desc"));
+            onSnapshot(q, (snap) => {
+                const list = document.getElementById('notification-list');
+                const marquee = document.getElementById('marquee-notif');
+                list.innerHTML = "";
+                
+                if(snap.empty) {
+                    list.innerHTML = `<p class="text-center text-gray-500">No new messages.</p>`;
+                    marquee.innerText = "🔥 Welcome to OKD TOPUP! Follow us for more updates.";
+                    return;
+                }
+
+                let isFirst = true;
+                snap.forEach(d => {
+                    const n = d.data();
+                    if(isFirst) {
+                        marquee.innerText = "🔥 NEWS: " + n.message;
+                        isFirst = false;
+                    }
+                    list.innerHTML += `
+                        <div class="glass p-4 border-l-4 border-yellow-500">
+                            <p class="text-sm text-gray-200">${n.message}</p>
+                            <span class="text-[10px] text-gray-500 mt-2 block">${new Date(n.time?.toDate()).toLocaleString()}</span>
+                        </div>`;
+                });
+            });
+        }
+
+        // WITHDRAWAL LOGIC
+        window.handleWithdrawRequest = async () => {
+            const method = document.getElementById('withdraw-method').value;
+            const accountId = document.getElementById('withdraw-id').value;
+            const amount = Number(document.getElementById('withdraw-amount').value);
+
+            if(!accountId || amount < 100) return alert("Min withdrawal is 100 Points.");
+            if(userLocalData.points < amount) return alert("Insufficient points!");
+
+            try {
+                // Deduct points immediately
+                await updateDoc(doc(db, "users", auth.currentUser.uid), { points: increment(-amount) });
+                // Send Request
+                await addDoc(collection(db, "withdraw_requests"), {
+                    email: auth.currentUser.email,
+                    method: method,
+                    accountId: accountId,
+                    amount: amount,
+                    status: "pending",
+                    time: new Date()
+                });
+                alert("Withdrawal request sent to admin!");
+                closeModal('withdraw-modal');
+            } catch(e) {
+                alert("Error sending request.");
+            }
+        };
+
+        // SIGNUP LOGIC
+        window.handleSignup = async () => {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const pass = document.getElementById('reg-pass').value;
+            const gid = document.getElementById('reg-gid').value;
+            const nick = document.getElementById('reg-nick').value;
+            if(!email || !pass) return alert("Fill all details!");
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                await setDoc(doc(db, "users", cred.user.uid), { name, email, phone, gid, nick, points: 0, uid: cred.user.uid, createdAt: new Date() });
+                alert("OKD Account Created!");
+            } catch (e) { alert(e.message); }
+        };
+
+        window.enterHome = async () => {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            try { await signInWithEmailAndPassword(auth, email, pass); } catch (e) { alert("Login Failed!"); }
+        };
+
+        window.openBattlePage = (category) => {
+            document.getElementById('battle-title').innerText = category;
+            window.showPage('battle-page');
+            const container = document.getElementById('tournament-container');
+            container.innerHTML = "Loading matches...";
+            const q = query(collection(db, "tournaments"), where("category", "==", category));
+            onSnapshot(q, (snap) => {
+                container.innerHTML = "";
+                if(snap.empty) container.innerHTML = "<p class='text-gray-500'>No match available.</p>";
+                snap.forEach(d => {
+                    const t = d.data();
+                    container.innerHTML += `<div class="battle-card">
+                        <img src="${t.img}" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-yellow-500">${t.name}</h3>
+                            <div class="flex justify-between text-xs text-gray-300 my-2">
+                                <span><i class="fa fa-clock mr-1"></i> ${t.time}</span>
+                                <span><i class="fa fa-gamepad mr-1"></i> ${t.mode}</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="text-lg font-bold text-green-400">${t.entryFee} PTS</span>
+                                <button onclick="joinRequest('${category}', '${t.name}', ${t.entryFee})" class="primary-btn px-6 py-2 rounded-lg font-bold">JOIN NOW</button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            });
+        };
+
+        window.joinRequest = async (cat, name, fee) => {
+            if(userLocalData.points < fee) return alert("Insufficient points!");
+            if(confirm(`Join ${name} for ${fee} points?`)) {
+                try {
+                    await updateDoc(doc(db, "users", auth.currentUser.uid), { points: increment(-fee) });
+                    await addDoc(collection(db, "requests"), { category: cat, tournament: name, user: auth.currentUser.email, status: "pending", time: new Date(), deducted: fee });
+                    alert("Joined successfully!");
+                } catch(e) { alert("Error joining battle."); }
+            }
+        };
+
+        let selectedD = "";
+        let selectedPrice = 0;
+        window.selectTopup = (name, price) => {
+            selectedD = name;
+            selectedPrice = price;
+            document.getElementById('selected-item').innerText = `${name} - ${price} Points`;
+            document.getElementById('topup-form').classList.remove('hidden');
+        };
+
+        window.sendToAdmin = async () => {
+            const uid = document.getElementById('uid').value;
+            const nick = document.getElementById('nickname').value;
+            if(!uid) return alert("UID Required!");
+            if(userLocalData.points < selectedPrice) return alert("Not enough points!");
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), { points: increment(-selectedPrice) });
+                await addDoc(collection(db, "diamond_requests"), { email: auth.currentUser.email, uid, nick, item: selectedD, price: selectedPrice, status: "pending", time: new Date() });
+                alert("Order Placed!");
+                window.closeModal('diamond-modal');
+            } catch(e) { alert("Order failed."); }
+        };
+
+        window.sendPointRequest = async () => {
+            const code = document.getElementById('trans-code').value;
+            const rem = document.getElementById('remark-code').value;
+            if(!code) return alert("Transaction ID Required!");
+            await addDoc(collection(db, "point_requests"), { email: auth.currentUser.email, code, remark: rem, status: "pending", time: new Date() });
+            alert("Payment Sent for Verification!");
+            window.closePointModal();
+        };
+
+        window.showUserDetails = () => {
+            if(!userLocalData) return;
+            document.getElementById('det-name').innerText = userLocalData.name;
+            document.getElementById('det-gid').innerText = userLocalData.gid;
+            document.getElementById('det-nick').innerText = userLocalData.nick;
+            document.getElementById('det-email').innerText = userLocalData.email;
+            window.showPage('details-page');
+        };
+
+        // MODAL TOGGLES
+        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+        window.showDiamondRates = () => document.getElementById('diamond-modal').classList.remove('hidden');
+        window.showLoadPoint = () => document.getElementById('point-modal').classList.remove('hidden');
+        window.showWithdrawal = () => document.getElementById('withdraw-modal').classList.remove('hidden');
+        window.showNotifications = () => document.getElementById('notif-modal').classList.remove('hidden');
+        window.showEsewaDetails = () => { document.getElementById('payment-methods').classList.add('hidden'); document.getElementById('esewa-detail-section').classList.remove('hidden'); };
+        window.closePointModal = () => { document.getElementById('point-modal').classList.add('hidden'); document.getElementById('payment-methods').classList.remove('hidden'); document.getElementById('esewa-detail-section').classList.add('hidden'); };
+    </script>
+</body>
+</html>
+        
